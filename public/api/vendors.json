@@ -1,0 +1,130 @@
+[
+  {
+    "id": "2417864-Cafe-1",
+    "name": "Gerai Minuman Mahallah Hafsah",
+    "location": "Mahallah Hafsah",
+    "openHours": "8:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2417864-m1",
+        "name": "Latte",
+        "price": 4.0,
+        "category": "Drinks",
+        "popular": true,
+        "description": "A refreshing cup of latte.",
+        "available": true
+      },
+      {
+        "id": "2417864-m2",
+        "name": "Green Tea",
+        "price": 3.0,
+        "category": "Drinks",
+        "popular": true,
+        "description": "Delicious cup of green tea.",
+        "available": true
+      },
+      {
+        "id": "2417864-m3",
+        "name": "Ice Chocolate",
+        "price": 5.0,
+        "category": "Drinks",
+        "popular": true,
+        "description": "Delicious ice chocolate.",
+        "available": true
+      }
+    ]
+  },
+
+  {
+    "id": "2413042-Cafe-1",
+    "name": "Cafe Mahallah Halimah",
+    "location": "Mahallah Halimah",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "hal-1",
+        "name": "Nasi Ayam Penyet",
+        "description": "Fried chicken with sambal and rice",
+        "price": 6.5,
+        "category": "Nasi",
+        "available": true
+      },
+      {
+        "id": "hal-2",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fried rice with chicken and vegetables",
+        "price": 6,
+        "category": "Masakan Panas",
+        "available": true
+      },
+      {
+        "id": "hal-3",
+        "name": "Teh O Ais",
+        "description": "Iced tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": false
+      },
+      {
+        "id": "hal-4",
+        "name": "Sirap Bandung",
+        "description": "Rose syrup with milk",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  },
+
+  {
+    "id": "2413042-Cafe-2",
+    "name": "Ihsan Hub Cafe",
+    "location": "Near Library",
+    "openHours": "8:00 am - 9:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "ihs-1",
+        "name": "Ayam Gunting",
+        "description": "Fried chicken with chilli powder",
+        "price": 9,
+        "category": "Chicken",
+        "available": true
+      },
+      {
+        "id": "ihs-2",
+        "name": "Nasi Lemak",
+        "description": "Coconut rice with sambal and anchovies",
+        "price": 3.5,
+        "category": "Nasi",
+        "available": true
+      },
+      {
+        "id": "ihs-3",
+        "name": "Mee Goreng",
+        "description": "Fried noodles with chicken",
+        "price": 5.5,
+        "category": "Mee",
+        "available": true
+      },
+      {
+        "id": "ihs-4",
+        "name": "Mango Smoothie",
+        "description": "Fresh mango blended with milk",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "ihs-5",
+        "name": "Iced Chocolate",
+        "description": "Iced chocolate with milk",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  }
+]
