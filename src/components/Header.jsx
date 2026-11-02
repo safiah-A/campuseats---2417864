@@ -1,4 +1,4 @@
-function Header({ cartCount }) {
+function Header({ cartCount, onShowMenu, onShowCart }) {
   return (
     <header className="header">
       <h1 className="logo">CampusEats</h1>
