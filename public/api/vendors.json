@@ -1,7 +1,7 @@
 [
   {
     "id": "2417864-Cafe-1",
-    "name": "Gerai Minuman Mahallah Hafsah",
+    "name": "Cafe Mahallah Hafsah",
     "location": "Mahallah Hafsah",
     "openHours": "8:00 am - 10:00 pm",
     "isOpen": true,
@@ -35,6 +35,56 @@
         "description": "Delicious ice chocolate.",
         "available": true,
         "spiceLevel": 0
+      },
+      {
+        "id": "2417864-m4",
+        "name": "Mee Goreng Basah",
+        "price": 5.5,
+        "category": "Masakan Panas",
+        "popular": true,
+        "description": "Wet fried noodles with egg and sambal.",
+        "available": true,
+        "spiceLevel": 2
+      },
+      {
+        "id": "2417864-m5",
+        "name": "Spicy Chicken Pizza (one Slice)",
+        "price": 3.0,
+        "category": "Snacks",
+        "popular": true,
+        "description": "Spicy chicken pizza with one slice.",
+        "available": true,
+        "spiceLevel": 2
+      },
+      {
+        "id": "2417864-m6",
+        "name": "Keropok Lekor",
+        "price": 4.0,
+        "category": "Snacks",
+        "popular": true,
+        "description": "Delicious keropok lekor.",
+        "available": true,
+        "spiceLevel": 0
+      },
+      {
+        "id": "2417864-m7",
+        "name": "Nasi Goreng Kampung",
+        "price": 6.5,
+        "category": "Masakan Panas",
+        "popular": true,
+        "description": "Fried rice with chicken, sambal and vegetables.",
+        "available": true,
+        "spiceLevel": 3
+      },
+      {
+        "id": "2417864-m8",
+        "name": "Benjo",
+        "price": 3.0,
+        "category": "Snacks",
+        "popular": true,
+        "description": "Burger with eggs and vegetables.",
+        "available": true,
+        "spiceLevel": 2
       }
     ]
   },
