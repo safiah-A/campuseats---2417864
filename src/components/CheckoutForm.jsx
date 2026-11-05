@@ -7,6 +7,7 @@ const MAHALLAHS = [
   "Asiah",
   "Bilal",
   "Hafsa",
+  "Halimah",
   "Uthman",
   "Zubair",
 ];
@@ -14,10 +15,20 @@ const MAHALLAHS = [
 // A plain function: values in, errors object out. Empty object = valid.
 function validate(values) {
   const errors = {};
-  if (values.name.trim().length < 3)
+  if (values.name.trim().length < 3) {
     errors.name = "Enter your name (at least 3 characters).";
-  // TODO: mahallah must be chosen
-  // TODO: pickupTime must be between '07:00' and '22:00' (strings compare fine)
+  }
+  if (!values.mahallah) {
+    //mahallah must be chosen
+    errors.mahallah = "Please select a Mahallah.";
+  }
+  if (!values.pickupTime) {
+    errors.pickupTime = "Please enter a pickup time.";
+  } else if (values.pickupTime < "07:00" || values.pickupTime > "22:00") {
+    //pickupTime must be between '07:00' and '22:00' (strings compare fine)
+    errors.pickupTime = "Pickup time must be between 07:00 and 22:00.";
+  }
+
   return errors;
 }
 
@@ -39,7 +50,10 @@ function CheckoutForm({ onPlaceOrder }) {
     event.preventDefault(); // stop the page reloading
     const found = validate(values);
     setErrors(found);
-    // TODO: if found has no keys, call onPlaceOrder(values)
+    // If there are no errors in the object, place the order
+    if (Object.keys(found).length === 0) {
+      onPlaceOrder(values);
+    }
   }
 
   return (
@@ -69,9 +83,17 @@ function CheckoutForm({ onPlaceOrder }) {
           </option>
         ))}
       </select>
-      {/* TODO: show errors.mahallah */}
+      {errors.mahallah && <p className="field-error">{errors.mahallah}</p>}
 
-      {/* TODO: label + <input type="time" name="pickupTime" ...> + its error */}
+      <label htmlFor="pickupTime">Pickup Time</label>
+      <input
+        type="time"
+        id="pickupTime"
+        name="pickupTime"
+        value={values.pickupTime}
+        onChange={handleChange}
+      />
+      {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
       <button type="submit" className="btn">
         Place order
