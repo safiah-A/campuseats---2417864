@@ -13,8 +13,7 @@
         "category": "Drinks",
         "popular": true,
         "description": "A refreshing cup of latte.",
-        "available": true,
-        "spiceLevel": 0
+        "available": true
       },
       {
         "id": "2417864-m2",
@@ -23,8 +22,7 @@
         "category": "Drinks",
         "popular": true,
         "description": "Delicious cup of green tea.",
-        "available": true,
-        "spiceLevel": 0
+        "available": true
       },
       {
         "id": "2417864-m3",
@@ -33,8 +31,7 @@
         "category": "Drinks",
         "popular": true,
         "description": "Delicious ice chocolate.",
-        "available": true,
-        "spiceLevel": 0
+        "available": true
       }
     ]
   },
@@ -52,8 +49,7 @@
         "description": "Fried chicken with sambal and rice",
         "price": 6.5,
         "category": "Nasi",
-        "available": true,
-        "spiceLevel": "2"
+        "available": true
       },
       {
         "id": "hal-2",
@@ -61,8 +57,7 @@
         "description": "Fried rice with chicken and vegetables",
         "price": 6,
         "category": "Masakan Panas",
-        "available": true,
-        "spiceLevel": "2"
+        "available": true
       },
       {
         "id": "hal-3",
@@ -70,8 +65,7 @@
         "description": "Iced tea",
         "price": 2.5,
         "category": "Drinks",
-        "available": false,
-        "spiceLevel": "0"
+        "available": false
       },
       {
         "id": "hal-4",
@@ -79,8 +73,7 @@
         "description": "Rose syrup with milk",
         "price": 3.0,
         "category": "Drinks",
-        "available": true,
-        "spiceLevel": "0"
+        "available": true
       }
     ]
   },
@@ -98,8 +91,7 @@
         "description": "Fried chicken with chilli powder",
         "price": 9,
         "category": "Chicken",
-        "available": true,
-        "spiceLevel": "3"
+        "available": true
       },
       {
         "id": "ihs-2",
@@ -107,8 +99,7 @@
         "description": "Coconut rice with sambal and anchovies",
         "price": 3.5,
         "category": "Nasi",
-        "available": true,
-        "spiceLevel": "2"
+        "available": true
       },
       {
         "id": "ihs-3",
@@ -116,8 +107,7 @@
         "description": "Fried noodles with chicken",
         "price": 5.5,
         "category": "Mee",
-        "available": true,
-        "spiceLevel": "2"
+        "available": true
       },
       {
         "id": "ihs-4",
@@ -125,8 +115,7 @@
         "description": "Fresh mango blended with milk",
         "price": 3.5,
         "category": "Drinks",
-        "available": true,
-        "spiceLevel": "0"
+        "available": true
       },
       {
         "id": "ihs-5",
@@ -134,8 +123,7 @@
         "description": "Iced chocolate with milk",
         "price": 3.0,
         "category": "Drinks",
-        "available": true,
-        "spiceLevel": "0"
+        "available": true
       }
     ]
   }

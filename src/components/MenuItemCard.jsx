@@ -1,22 +1,10 @@
 function MenuItemCard({ item, onAdd }) {
-  const renderSpice = (level) => {
-    if (!level || level === 0) return null;
-    return (
-      <span className="tag" style={{ background: "#fdecea", color: "#b3261e" }}>
-        {"🌶️".repeat(level)}
-      </span>
-    );
-  };
-
   return (
     <article className="card menu-card">
       <div className="thumb" aria-hidden="true">
         {item.name.charAt(0)}
       </div>
-      <div>
-        <span className="tag">{item.category}</span>
-        {renderSpice(item.spiceLevel)}
-      </div>
+      <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
