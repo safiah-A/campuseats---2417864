@@ -1,9 +1,8 @@
-import { CartContext } from "./cart-context.js";
+import { CartContext } from "../hooks/cart-context.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
-  const [orders, setOrders] = useLocalStorage("campuseats-orders", []);
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0);
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
@@ -34,30 +33,20 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId));
   }
 
-  function placeOrder(details) {
-    const newOrder = {
-      id: Date.now().toString(),
-      ...details,
-      total,
-      items: cart,
-      date: new Date().toLocaleString(),
-    };
-    setOrders((prev) => [newOrder, ...prev]);
+  function clearCart() {
     setCart([]);
-    return newOrder;
   }
 
   return (
     <CartContext.Provider
       value={{
         cart,
-        orders,
         count,
         total,
         addToCart,
         changeQty,
         removeFromCart,
-        placeOrder,
+        clearCart,
       }}
     >
       {children}

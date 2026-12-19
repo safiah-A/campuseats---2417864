@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useVendors } from "../hooks/useVendors.js";
+import { useVendor } from "../hooks/useVendor.js";
 import { useCart } from "../hooks/useCart.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
@@ -9,7 +10,7 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function VendorPage() {
   const { id } = useParams();
-  const { vendors, loading, error, reload } = useVendors();
+  const { vendors } = useVendors();
   const { addToCart } = useCart();
   const { user } = useAuth();
 
@@ -23,32 +24,36 @@ function VendorPage() {
   const maxSpice = user ? userSpice : guestSpice;
   const setMaxSpice = user ? setUserSpice : setGuestSpice;
 
+  // 1. Pass maxSpice to useVendor so Firestore runs where('spiceLevel', '<=', maxSpice)
+  const { vendor, menu, loading, error } = useVendor(id, Number(maxSpice));
+
   if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+  if (error)
+    return (
+      <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+    );
 
-  // Find the selected vendor based on URL param
-  const currentVendor = vendors.find((v) => v.id === id);
-
-  if (!currentVendor) {
+  if (!vendor) {
     return (
       <section className="card">
         <h2>Vendor not found</h2>
-        <p className="muted">No vendor matches the ID: {id}</p>
+        <p className="muted">
+          No vendor matches the ID: {id}. <Link to="/">Back to vendors</Link>
+        </p>
       </section>
     );
   }
 
-  // Filter items for the selected vendor
-  const filteredMenu = currentVendor.menu.filter((item) => {
-    const itemSpice = item.spiceLevel || 0;
-    const selectedLevel = Number(maxSpice);
-    if (selectedLevel === 4) return true;
-    return itemSpice === selectedLevel;
-  });
+  // Each cart line must know its vendor, so orders can be split per vendor
+  const items = menu.map((item) => ({
+    ...item,
+    vendorId: vendor.id,
+    vendorName: vendor.name,
+  }));
 
   return (
     <>
-      {/* 1. TOP VENDOR SELECTOR ROW (Allows switching vendors easily) */}
+      {/* 1. TOP VENDOR SELECTOR ROW */}
       <h2 className="section-title">Choose a vendor</h2>
       <div className="vendor-grid">
         {vendors.map((v) => (
@@ -83,7 +88,7 @@ function VendorPage() {
           className="row"
           style={{ alignItems: "center", marginBottom: "1rem" }}
         >
-          <h2 className="section-title">Menu — {currentVendor.name}</h2>
+          <h2 className="section-title">Menu — {vendor.name}</h2>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <label
               htmlFor="spice-filter"
@@ -98,22 +103,22 @@ function VendorPage() {
               style={{ padding: "0.3rem", borderRadius: "6px" }}
             >
               <option value={4}>All Spice Levels (Any)</option>
-              <option value={3}>Very Spicy (🌶️🌶️🌶️)</option>
-              <option value={2}>Medium Spicy (🌶️🌶️)</option>
-              <option value={1}>Low Spicy (🌶️)</option>
-              <option value={0}>Non-Spicy Only (No 🌶️)</option>
+              <option value={3}>Max: Very Spicy (≤ 🌶️🌶️🌶️)</option>
+              <option value={2}>Max: Medium Spicy (≤ 🌶️🌶️)</option>
+              <option value={1}>Max: Low Spicy (≤ 🌶️)</option>
+              <option value={0}>Non-Spicy Only (0 🌶️)</option>
             </select>
           </div>
         </div>
 
         {/* 3. MENU ITEMS GRID */}
-        {filteredMenu.length === 0 ? (
+        {items.length === 0 ? (
           <p className="muted">
             No menu items match your selected spice level filter.
           </p>
         ) : (
           <div className="grid">
-            {filteredMenu.map((item) => (
+            {items.map((item) => (
               <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
             ))}
           </div>

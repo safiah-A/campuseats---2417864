@@ -1,49 +1,23 @@
 import { Link } from "react-router";
 import { useVendors } from "../hooks/useVendors.js";
-import { useCart } from "../hooks/useCart.js";
-import { useLocalStorage } from "../hooks/useLocalStorage.js";
-import MenuItemCard from "../components/MenuItemCard.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors();
-  const { addToCart } = useCart();
-  const [maxSpice, setMaxSpice] = useLocalStorage("campuseats-max-spice", 4);
 
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
 
-  // Default active vendor is your shop (the 1st vendor in the list)
-  const currentVendor = vendors[0];
-
-  if (!currentVendor) {
+  if (!vendors || vendors.length === 0) {
     return <p className="muted">No vendors available.</p>;
   }
 
-  // Filter menu items for your shop based on spice setting
-  const filteredMenu = currentVendor.menu.filter((item) => {
-    const itemSpice = item.spiceLevel || 0;
-    const selectedLevel = Number(maxSpice);
-    if (selectedLevel === 4) return true;
-    return itemSpice === selectedLevel;
-  });
-
   return (
-    <>
-      {/* 1. TOP VENDOR SELECTOR ROW */}
+    <section>
       <h2 className="section-title">Choose a vendor</h2>
       <div className="vendor-grid">
         {vendors.map((v) => (
-          <Link
-            key={v.id}
-            to={`/vendor/${v.id}`}
-            className={`card vendor-card ${v.id === currentVendor.id ? "selected" : ""}`}
-            style={
-              v.id === currentVendor.id
-                ? { outline: "2px solid #2e7d32", backgroundColor: "#f0fdf4" }
-                : {}
-            }
-          >
+          <Link key={v.id} to={`/vendor/${v.id}`} className="card vendor-card">
             <div className="thumb" aria-hidden="true">
               {v.name.charAt(0)}
             </div>
@@ -58,50 +32,7 @@ function HomePage() {
           </Link>
         ))}
       </div>
-
-      {/* 2. MENU HEADER AND SPICE FILTER */}
-      <section style={{ marginTop: "2.5rem" }}>
-        <div
-          className="row"
-          style={{ alignItems: "center", marginBottom: "1rem" }}
-        >
-          <h2 className="section-title">Menu — {currentVendor.name}</h2>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <label
-              htmlFor="spice-filter"
-              style={{ fontWeight: 600, fontSize: "0.9rem" }}
-            >
-              Filter by Spice:
-            </label>
-            <select
-              id="spice-filter"
-              value={maxSpice}
-              onChange={(e) => setMaxSpice(Number(e.target.value))}
-              style={{ padding: "0.3rem", borderRadius: "6px" }}
-            >
-              <option value={4}>All Spice Levels (Any)</option>
-              <option value={3}>Very Spicy (🌶️🌶️🌶️)</option>
-              <option value={2}>Medium Spicy (🌶️🌶️)</option>
-              <option value={1}>Low Spicy (🌶️)</option>
-              <option value={0}>Non-Spicy Only (No 🌶️)</option>
-            </select>
-          </div>
-        </div>
-
-        {/* 3. MENU ITEMS GRID */}
-        {filteredMenu.length === 0 ? (
-          <p className="muted">
-            No menu items match your selected spice level filter.
-          </p>
-        ) : (
-          <div className="grid">
-            {filteredMenu.map((item) => (
-              <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
-            ))}
-          </div>
-        )}
-      </section>
-    </>
+    </section>
   );
 }
 
