@@ -1,11 +1,10 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart.js";
-import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 
 function Header() {
   const { count } = useCart();
-  const { user, logout } = useAuth();
+  const { user, role, logout } = useAuth();
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -26,6 +25,30 @@ function Header() {
         >
           Vendors
         </NavLink>
+        {role === "vendor" && (
+          <NavLink
+            to="/dashboard"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Dashboard
+          </NavLink>
+        )}
+        {role === "admin" && (
+          <NavLink
+            to="/admin"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Admin
+          </NavLink>
+        )}
+        {role === "student" && (
+          <NavLink
+            to="/become-vendor"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Sell food
+          </NavLink>
+        )}
         <NavLink
           to="/orders"
           className={({ isActive }) => (isActive ? "active" : "")}
@@ -42,6 +65,7 @@ function Header() {
           <>
             <span className="user-name">
               Hi, {user.displayName || user.email}
+              {role ? ` (${role})` : ""}
             </span>
             <button type="button" className="link" onClick={handleLogout}>
               Log out

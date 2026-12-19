@@ -4,37 +4,45 @@ import {
   onSnapshot,
   query,
   where,
-  serverTimestamp,
   writeBatch,
   updateDoc,
   deleteDoc,
+  serverTimestamp,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
 
-// One order per vendor in the cart, all in a single batch.
-export async function placeOrders(user, cart, details) {
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
+
+export async function placeOrders(user, cart, { pickupTime, notes = "" }) {
   const byVendor = new Map();
   for (const line of cart) {
-    const lines = byVendor.get(line.item.vendorId) ?? [];
-    byVendor.set(line.item.vendorId, [...lines, line]);
+    const vid = line.item.vendorId;
+    if (!byVendor.has(vid)) byVendor.set(vid, []);
+    byVendor.get(vid).push(line);
   }
+
   const batch = writeBatch(db);
-  for (const [vendorId, lines] of byVendor) {
-    const ref = doc(collection(db, "orders")); // new document, auto id
+  for (const [vendorId, lines] of byVendor.entries()) {
+    const ref = doc(collection(db, "orders"));
+    const total = lines.reduce(
+      (sum, l) => sum + Number(l.item.price) * l.qty,
+      0,
+    );
     batch.set(ref, {
       studentUid: user.uid,
-      studentName: details.name,
-      mahallah: details.mahallah,
-      pickupTime: details.pickupTime,
+      studentName: user.displayName || user.email,
       vendorId,
       vendorName: lines[0].item.vendorName,
-      items: lines.map(({ item, qty }) => ({
-        itemId: item.id,
-        name: item.name,
-        price: item.price,
-        qty,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
+      items: lines.map((l) => ({
+        id: l.item.id,
+        name: l.item.name,
+        price: Number(l.item.price),
+        qty: l.qty,
       })),
-      total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
+      total,
+      pickupTime,
+      notes,
       status: "Received",
       createdAt: serverTimestamp(),
     });
@@ -46,26 +54,33 @@ export function subscribeToMyOrders(uid, onData, onError) {
   const q = query(collection(db, "orders"), where("studentUid", "==", uid));
   return onSnapshot(
     q,
-    (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      // newest first; sorted here because where() + orderBy() on another field needs an index
-      orders.sort(
-        (a, b) =>
-          (b.createdAt?.toMillis?.() ?? Date.now()) -
-          (a.createdAt?.toMillis?.() ?? Date.now()),
+    (s) => {
+      const rows = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+      rows.sort(
+        (a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0),
       );
-      onData(orders);
+      onData(rows);
     },
     onError,
   );
 }
 
-// Update: change ONE field. The other fields of the order stay as they are.
-export function changePickupTime(orderId, pickupTime) {
-  return updateDoc(doc(db, "orders", orderId), { pickupTime });
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+  return onSnapshot(
+    q,
+    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
 }
 
-// Delete: remove the whole document.
-export function cancelOrder(orderId) {
-  return deleteDoc(doc(db, "orders", orderId));
-}
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });
+
+export const changePickupTime = (orderId, pickupTime) =>
+  updateDoc(doc(db, "orders", orderId), { pickupTime });
+
+export const cancelOrder = (orderId) => deleteDoc(doc(db, "orders", orderId));
