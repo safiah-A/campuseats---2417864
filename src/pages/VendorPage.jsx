@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useVendors } from "../hooks/useVendors.js";
 import { useCart } from "../hooks/useCart.js";
+import { useAuth } from "../hooks/useAuth.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import MenuItemCard from "../components/MenuItemCard.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
@@ -9,7 +11,17 @@ function VendorPage() {
   const { id } = useParams();
   const { vendors, loading, error, reload } = useVendors();
   const { addToCart } = useCart();
-  const [maxSpice, setMaxSpice] = useLocalStorage("campuseats-max-spice", 4);
+  const { user } = useAuth();
+
+  // Guests default to 4 (Any) and don't persist to localStorage
+  const [guestSpice, setGuestSpice] = useState(4);
+  const [userSpice, setUserSpice] = useLocalStorage(
+    user ? `ce-spice-${user.uid}` : "ce-spice-__guest__",
+    4,
+  );
+
+  const maxSpice = user ? userSpice : guestSpice;
+  const setMaxSpice = user ? setUserSpice : setGuestSpice;
 
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
