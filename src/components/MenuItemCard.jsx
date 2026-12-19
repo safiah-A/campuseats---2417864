@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 function MenuItemCard({ item, onAdd }) {
   const renderSpice = (level) => {
     if (!level || level === 0) return null;
@@ -31,4 +33,4 @@ function MenuItemCard({ item, onAdd }) {
   );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

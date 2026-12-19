@@ -19,3 +19,19 @@
 ## What I kept, changed or rejected, and why: I keep most of the feature in week 3. I only chnage the MenuItem from week 3 as I need to do my personal features. I rejected some of things that not really align with what I intent to do with my website.
 
 ## One thing the AI got wrong and how I fixed it: It give me spiceLevel in string, I notice that i should use it as integer.
+
+## Week 5- Tool(s): Gemini
+
+## I use AI to assist me in some part that i don't understand for my lab. I have some problem connecting with firestore, then I successfully fixed it.
+
+## Week 6- Tool(s): Gemini
+
+## I use AI to help me create my feature and part of the code that need to be update
+
+## Week 7- Tool(s): Gemini
+
+## I use AI to help me with security rules, and rules playground things.
+
+## Week 8 - Tool(s): Gemini
+
+## I use AI to help me with hosting my live url.
